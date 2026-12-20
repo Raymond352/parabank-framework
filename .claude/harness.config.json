@@ -1,0 +1,8 @@
+{
+  "warnPercent": 70,
+  "hardStopPercent": 85,
+  "agentWindowTokens": 200000,
+  "maxLoops": 3,
+  "jiraProject": "PARA",
+  "appOrigin": "http://localhost:8080"
+}

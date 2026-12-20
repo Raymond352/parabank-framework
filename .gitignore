@@ -1,0 +1,19 @@
+# Private or local
+.env
+.env.*
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/state/
+handoff/*.md
+
+# Local copy of the database tool
+tools/
+
+# Dependencies and test output
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+
+# Playwright traces kept as evidence: they can contain local file paths
+docs/reports/evidence/**/*.zip

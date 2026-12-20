@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARA-4 test report</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f7f8fa; --card: #ffffff; --text: #1c2430; --muted: #5a6575; --line: #d9dee6;
+    --accent: #1f5fa8; --pass: #1b6e3c; --pass-bg: #e3f3e9; --fail: #a32020; --fail-bg: #fbe6e6;
+    --wait: #7a5200; --wait-bg: #fdf0d3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c; --card: #1b212a; --text: #e6eaf0; --muted: #a3adbb; --line: #333c49;
+      --accent: #8dbcf2; --pass: #8fdbac; --pass-bg: #173725; --fail: #f5a9a9; --fail-bg: #431d1d;
+      --wait: #f1cc7c; --wait-bg: #3d2f10;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { margin: 0 0 4px; font-size: 1.9rem; line-height: 1.2; }
+  h2 { margin: 44px 0 12px; font-size: 1.35rem; }
+  h3 { margin: 0 0 8px; font-size: 1.08rem; }
+  p { margin: 0 0 12px; max-width: 75ch; }
+  ul, ol { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; max-width: 75ch; }
+  a { color: var(--accent); }
+  code { font-family: Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); }
+  .summary { margin-top: 20px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .summary p:last-child, .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card { margin-bottom: 16px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { padding: 10px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--muted); font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; padding: 1px 9px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+  .pass { color: var(--pass); background: var(--pass-bg); }
+  .fail { color: var(--fail); background: var(--fail-bg); }
+  .wait { color: var(--wait); background: var(--wait-bg); }
+  figure { margin: 14px 0 0; }
+  img { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>PARA-4 Registration and Login: test report</h1>
+  <p class="muted">Stories PARA-13, PARA-14 and PARA-15. Local ParaBank, headless Google Chrome. 19 December 2026.</p>
+  <div class="summary">
+    <p><strong>All 67 test cases are automated. In the final full run, 51 of 68 tests passed and 17 failed</strong> (the 68th is the smoke test). All 17 failures come from three app bugs: PARA-29, PARA-30 and PARA-33.</p>
+    <p>The most serious bug is PARA-30: the customer lookup shows a customer's username and password even when one of the details entered is wrong.</p>
+  </div>
+</header>
+
+<section>
+  <h2>Decisions made on 19 December 2026</h2>
+  <ul>
+    <li><strong>Every registration field is required</strong>, including the phone number. The Jira story does not list the required fields.</li>
+    <li><strong>One wrong detail in the customer lookup means "no match".</strong> PARA-15 AC2 does not say this directly. The decision confirms PARA-30 as a defect.</li>
+    <li><strong>An internal error page with a login form is not a "redirect to login".</strong> The 7 protected page tests (PARA-14 AC4) were made stricter, and they now fail.</li>
+    <li><strong>The <code>tools/</code> folder stays out of git.</strong> It holds a local copy of the database tool.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Final test results</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Test file</th><th class="n">Tests</th><th class="n">Passed</th><th class="n">Failed</th><th>Cause of the failures</th></tr></thead>
+      <tbody>
+        <tr><td>Smoke test</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td></td></tr>
+        <tr><td>PARA-13 Registration</td><td class="n">31</td><td class="n">27</td><td class="n">4</td><td>PARA-29: TC-PARA-13-09, 13-14, 13-21, 13-26</td></tr>
+        <tr><td>PARA-14 Login and logout</td><td class="n">17</td><td class="n">10</td><td class="n">7</td><td>PARA-33: TC-PARA-14-10 to 14-16</td></tr>
+        <tr><td>PARA-15 Customer lookup</td><td class="n">19</td><td class="n">13</td><td class="n">6</td><td>PARA-30: TC-PARA-15-05 to 15-10</td></tr>
+        <tr><td><strong>Total</strong></td><td class="n"><strong>68</strong></td><td class="n"><strong>51</strong></td><td class="n"><strong>17</strong></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">All 17 failures are explained by defects in the app. No test is skipped. Before your decision on the protected pages, the same suite gave 58 passed and 10 failed: the 7 extra failures come from the stricter check, not from a change in the app.</p>
+</section>
+
+<section>
+  <h2>Defects in the app</h2>
+  <p>All five are in Jira as tasks with the label <code>bug</code>.</p>
+
+  <div class="card">
+    <h3>PARA-30: the lookup reveals the username and password when a detail is wrong <span class="tag fail">High</span></h3>
+    <p>With the right SSN, the lookup accepts a wrong first name, last name, address, city, state or zip. It shows the customer's username and full password and logs the visitor in. A wrong SSN is refused. Someone who knows a customer's SSN may be able to take over the account.</p>
+    <p>It happened in every run.</p>
+    <figure>
+      <img src="evidence/PARA-15-wrong-detail-accepted/TC-PARA-15-06-last-name-test-failed-1.png" alt="Customer lookup page showing the username and password of a customer after a wrong last name was entered">
+      <figcaption>TC-PARA-15-06: a wrong last name was entered, and the app still shows the login details. The customer is made up.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3>PARA-29: registration accepts an empty phone number</h3>
+    <p>You decided that every registration field is required. The app shows no error for an empty phone number and creates the account.</p>
+  </div>
+
+  <div class="card">
+    <h3>PARA-33: protected pages show an internal error after logout instead of redirecting to login <span class="tag wait">Medium</span></h3>
+    <p>PARA-14 AC4 says: "protected pages redirect to login". After logout, all 7 protected pages stay on their own address and show an internal error with the login form beside it. The protected content stays hidden, so no customer data is exposed.</p>
+    <figure>
+      <img src="evidence/PARA-14-protected-pages/TC-PARA-14-10-test-failed-1.png" alt="A protected page opened after logout: an internal error message with the login form on the left">
+      <figcaption>TC-PARA-14-10: the Open New Account page, opened by its address after logout.</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <h3>PARA-31: a new username is refused when two customers register at the same moment <span class="tag wait">Medium</span></h3>
+    <p>One of the two customers sees "This username already exists." although the username is new, and is not saved. It happened in 22 of 25 simultaneous pairs, and in none of 25 registrations sent one at a time.</p>
+  </div>
+
+  <div class="card">
+    <h3>PARA-32: internal error when the registration and lookup pages are opened at the same moment <span class="tag wait">Medium</span></h3>
+    <p>One of the two visitors can get an internal error instead of the page. It happened in 44 of 100 simultaneous pairs, and in none of 100 requests sent one after the other.</p>
+  </div>
+
+  <p><strong>Effect on the tests:</strong> several tests run at the same time, so PARA-31 and PARA-32 can make one fail at random. Neither happened in the final run. I added no automatic retries, because they would hide these bugs.</p>
+</section>
+
+<section>
+  <h2>Coverage of the acceptance criteria</h2>
+  <p>Every one of the 13 criteria has at least one test: 10 pass and 3 fail.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Story</th><th>Criterion</th><th>Result</th><th>Defect</th></tr></thead>
+      <tbody>
+        <tr><td>PARA-13</td><td>AC1: valid registration logs the customer in</td><td><span class="tag pass">Pass</span></td><td>PARA-31, PARA-32, only with simultaneous visitors</td></tr>
+        <tr><td>PARA-13</td><td>AC2: an empty required field shows an error and creates no account</td><td><span class="tag fail">Fail</span> 20 of 24 pass</td><td>PARA-29</td></tr>
+        <tr><td>PARA-13</td><td>AC3: different passwords are refused</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-13</td><td>AC4: an existing username is refused</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-13</td><td>AC5: customer and account rows exist in the database</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-14</td><td>AC1: valid login opens Accounts Overview</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-14</td><td>AC2: a wrong password or unknown username is refused</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-14</td><td>AC3: empty fields show a message</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-14</td><td>AC4: logout returns home and protected pages redirect to login</td><td><span class="tag fail">Fail</span> 1 of 8 pass</td><td>PARA-33</td></tr>
+        <tr><td>PARA-14</td><td>AC5: the login API returns the customer or an error</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+        <tr><td>PARA-15</td><td>AC1: matching details show the login details and log in</td><td><span class="tag pass">Pass</span></td><td>PARA-32, only with simultaneous visitors</td></tr>
+        <tr><td>PARA-15</td><td>AC2: details that match nobody show an error</td><td><span class="tag fail">Fail</span> 2 of 8 pass</td><td>PARA-30</td></tr>
+        <tr><td>PARA-15</td><td>AC3: an empty required field shows an error</td><td><span class="tag pass">Pass</span></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:12px">The full table, with test case IDs and files, is in <code>docs/rtm/PARA-4.md</code>.</p>
+</section>
+
+<section>
+  <h2>What was done</h2>
+  <ol>
+    <li><strong>Automation:</strong> the 17 PARA-14 cases, the 19 PARA-15 cases and the last 2 PARA-13 cases were added to the 29 that already existed.</li>
+    <li><strong>Investigation:</strong> every new failure was traced to its cause. This found the new app bugs.</li>
+    <li><strong>Jira:</strong> PARA-30 to PARA-33 were created after a search for duplicates. PARA-29 already existed.</li>
+    <li><strong>Test fix:</strong> when a test customer cannot be created, the test now stops after about 10 seconds and shows the app's own message. This was seen working.</li>
+    <li><strong>First audit:</strong> the verdict was "approved with conditions".</li>
+    <li><strong>Audit fixes:</strong>
+      <ul>
+        <li>Loose checks were tightened, so a crash page can no longer count as a refused login.</li>
+        <li>The 19 tests without proof that they could fail were broken on purpose. Each one failed for the right reason and was then restored.</li>
+        <li>A wrong count and outdated notes in the documents were corrected.</li>
+        <li>Trace files kept as evidence are ignored by git, because they can contain local file paths.</li>
+      </ul>
+    </li>
+    <li><strong>Stricter redirect check:</strong> the 7 protected page tests now require a real redirect to login without an internal error. The new check was shown to pass on an address that does redirect.</li>
+    <li><strong>Second audit:</strong> the verdict was "approved", with no blocking points.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Still open</h2>
+  <ul>
+    <li><strong>No saved log of the "can it fail" checks:</strong> the second audit could not confirm the runs in which tests were broken on purpose, because their output was not kept.</li>
+    <li><strong>No video for the login API tests:</strong> TC-PARA-14-17 to 14-19 have none, although the project rule asks for one on every test. TC-PARA-14-19 has no screenshot either, because it never opens a page.</li>
+    <li><strong>Database helper:</strong> <code>utils/db.js</code> waits up to 60 seconds, longer than the 30-second test limit, so its own error message can never appear. Changing that file needs your approval.</li>
+    <li><strong>Slow failure in two tests:</strong> if TC-PARA-13-23 or 13-24 ever fails because an account was created, it can reach the 30-second limit before its last check finishes.</li>
+    <li><strong>Test data:</strong> the made-up customers created by the tests and the investigation are still in the local database. Nothing was reset.</li>
+    <li><strong>Causes in the app:</strong> the likely causes of PARA-30 to PARA-33 come from the app's behaviour and log. The app's code was not read.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Where to find things</h2>
+  <ul>
+    <li>Tests: <code>tests/para-13-register.spec.js</code>, <code>tests/para-14-login.spec.js</code>, <code>tests/para-15-lookup.spec.js</code></li>
+    <li>Test plan and test cases: <code>docs/test-plans/PARA-4.md</code>, <code>docs/test-cases/PARA-4.md</code></li>
+    <li>Evidence for the defects: <code>docs/reports/evidence/</code></li>
+    <li>Playwright report of the final run, with screenshots and videos: run <code>npm run report</code>. The next test run replaces it.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>

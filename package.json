@@ -1,0 +1,17 @@
+{
+  "name": "parabank-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright tests for a local ParaBank",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node -e \"process.env.PLAYWRIGHT_BROWSERS_PATH='0'; require('node:child_process').execSync('npx playwright install ffmpeg', { stdio: 'inherit' })\"",
+    "test": "playwright test",
+    "test:red": "node scripts/test-red.js",
+    "test:guardrails": "node --test .claude/hooks/guardrails.test.cjs",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
