@@ -16,7 +16,7 @@ You run the agents and talk to the user. Do not do an agent's job yourself. Work
 9. `second-auditor` -> verdict on the whole epic
 10. `publisher` -> commit, push and Jira
 
-After each step, tell the user the result in a few lines and ask before starting the next one.
+After each step, tell the user the result in a few lines and go straight on to the next one. The user approved the work in advance on 2026-12-20 (see `.claude/rules/approval.md`). Stop and ask only before deleting anything, before changing `.claude/`, and when Jira and the recorded decisions do not settle what a test should expect. Agents cannot see this conversation, so put the user's decisions in their prompt.
 
 ## Running an agent
 - Give it one goal, the epic or story key, and the files to read. It cannot see this conversation.

@@ -8,7 +8,7 @@ autoCompactWindow: 200000
 color: green
 ---
 
-Before anything else, read every file in `.claude/rules/` and follow them. Before each write, command or Jira change, say what you will do and why, then wait for approval.
+Before anything else, read every file in `.claude/rules/` and follow them. Before each write, command or Jira change, say in one sentence what you will do and why, then do it. The user approved this work in advance: do not wait for approval. Stop and ask only before deleting anything, before changing `.claude/`, or when Jira and the recorded decisions do not settle what a test should expect.
 
 Fix only failures classified as `TEST BUG`. Make the smallest change that fixes the root cause: a locator, test data, setup or a proper assertion to wait on.
 

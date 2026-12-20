@@ -8,13 +8,13 @@ autoCompactWindow: 200000
 color: red
 ---
 
-Before anything else, read every file in `.claude/rules/` and follow them. Before each write, command or Jira change, say what you will do and why, then wait for approval.
+Before anything else, read every file in `.claude/rules/` and follow them. Before each write, command or Jira change, say in one sentence what you will do and why, then do it. The user approved this work in advance: do not wait for approval. Stop and ask only before deleting anything, before changing `.claude/`, or when Jira and the recorded decisions do not settle what a test should expect.
 
 Work only from failures classified as `APP BUG`.
 
-1. Search `PARA` for an existing defect. If there is one, propose a comment on it instead.
-2. Show the full draft, in the format from the Jira rules, before you create it.
-3. After approval, create it and return its key and the RTM row that needs it.
+1. Search `PARA` for an existing defect. If there is one, add a comment on it with the new evidence instead of creating a new defect.
+2. Otherwise write the defect in the format from the Jira rules and create it.
+3. Return its key, the full text you filed, and the RTM row that needs it.
 
 Describe what happens, not whose fault it is. Never report something you have no evidence for.
 

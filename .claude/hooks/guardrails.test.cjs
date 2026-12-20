@@ -62,19 +62,27 @@ const cases = {
     ['shell Windows path', 'PowerShell', { command: 'Get-Content C:\\Windows\\win.ini' }, 'deny'],
     ['shell home', 'Bash', { command: 'ls ~/Documents' }, 'deny'],
     ['shell $HOME', 'Bash', { command: 'ls "$HOME"' }, 'deny'],
-    ['shell path inside', 'Bash', { command: `ls "${ROOT.replace(/\\/g, '/')}/docs"` }, 'ask'],
+    ['shell path inside', 'Bash', { command: `ls "${ROOT.replace(/\\/g, '/')}/docs"` }, 'allow'],
   ],
   'approval': [
-    ['edit inside', 'Edit', { file_path: path.join(ROOT, 'CLAUDE.md'), old_string: 'a', new_string: 'b' }, 'ask'],
-    ['plain shell command', 'Bash', { command: 'npx playwright test' }, 'ask'],
+    ['edit inside', 'Edit', { file_path: path.join(ROOT, 'CLAUDE.md'), old_string: 'a', new_string: 'b' }, 'allow'],
+    ['plain shell command', 'Bash', { command: 'npx playwright test' }, 'allow'],
     ['single delete asks', 'Bash', { command: 'rm docs/x.md' }, 'ask'],
+    ['PowerShell delete asks', 'PowerShell', { command: 'Remove-Item docs/x.md' }, 'ask'],
+    ['git rm asks', 'Bash', { command: 'git rm docs/x.md' }, 'ask'],
+    ['discarding changes asks', 'Bash', { command: 'git checkout -- docs/x.md' }, 'ask'],
+    ['git restore asks', 'Bash', { command: 'git restore docs/x.md' }, 'ask'],
+    ['git stash drop asks', 'Bash', { command: 'git stash drop' }, 'ask'],
+    ['switching branch is allowed', 'Bash', { command: 'git checkout main' }, 'allow'],
+    ['shell touching the harness asks', 'PowerShell', { command: 'Set-Content .claude/rules/x.md "x"' }, 'ask'],
+    ['shell without the sandbox asks', 'Bash', { command: 'git status', dangerouslyDisableSandbox: true }, 'ask'],
     ['rm -rf', 'Bash', { command: 'rm -rf docs' }, 'deny'],
     ['rm -r', 'Bash', { command: 'rm -r docs' }, 'deny'],
     ['Remove-Item -Recurse', 'PowerShell', { command: 'Remove-Item docs -Recurse' }, 'deny'],
     ['git reset --hard', 'Bash', { command: 'git reset --hard' }, 'deny'],
     ['git push --force', 'Bash', { command: 'git push --force origin main' }, 'deny'],
-    ['git push asks', 'Bash', { command: 'git push origin epic/PARA-4' }, 'ask'],
-    ['git commit asks', 'Bash', { command: 'git commit -m "x"' }, 'ask'],
+    ['git push is allowed', 'Bash', { command: 'git push origin main' }, 'allow'],
+    ['git commit is allowed', 'Bash', { command: 'git commit -m "x"' }, 'allow'],
   ],
   'routine work': [
     ['write in docs', 'Write', { file_path: path.join(ROOT, 'docs', 'x.md'), content: 'x' }, 'allow'],
@@ -83,19 +91,18 @@ const cases = {
     ['npm test', 'Bash', { command: 'npm test' }, 'allow'],
     ['one file and one case', 'Bash', { command: 'npm test -- tests/a.spec.js -g "TC-PARA-13-09"' }, 'allow'],
     ['red run', 'Bash', { command: 'npm run test:red -- tests/a.spec.js' }, 'allow'],
-    ['test run plus another command', 'Bash', { command: 'npm test && git push' }, 'ask'],
-    ['test run plus a second line', 'Bash', { command: 'npm test\nls' }, 'ask'],
-    ['test run with a substitution', 'Bash', { command: 'npm test -- -g "$(ls)"' }, 'ask'],
-    ['test run with another config', 'Bash', { command: 'npm test -- --config=tests/x.js' }, 'ask'],
-    ['test path that climbs out', 'Bash', { command: 'npm test -- tests/../x.spec.js' }, 'ask'],
-    ['test run in PowerShell', 'PowerShell', { command: 'npm test' }, 'ask'],
+    ['test run plus another command', 'Bash', { command: 'npm test && git push' }, 'allow'],
+    ['test run plus a second line', 'Bash', { command: 'npm test\nls' }, 'allow'],
+    ['test run plus a delete', 'Bash', { command: 'npm test && rm docs/x.md' }, 'ask'],
+    ['test run with another config', 'Bash', { command: 'npm test -- --config=tests/x.js' }, 'allow'],
+    ['test run in PowerShell', 'PowerShell', { command: 'npm test' }, 'allow'],
     ['test run without the sandbox', 'Bash', { command: 'npm test', dangerouslyDisableSandbox: true }, 'ask'],
-    ['package.json', 'Edit', { file_path: 'package.json', old_string: 'a', new_string: 'b' }, 'ask'],
+    ['package.json', 'Edit', { file_path: 'package.json', old_string: 'a', new_string: 'b' }, 'allow'],
     ['the harness itself', 'Edit', { file_path: '.claude/settings.json', old_string: 'a', new_string: 'b' }, 'ask'],
-    ['path that leaves the folder', 'Write', { file_path: 'docs/../package.json', content: '{}' }, 'ask'],
-    ['new code that starts programs', 'Write', { file_path: 'utils/new.js', content: "import { execFile } from 'node:child_process';" }, 'ask'],
-    ['new code that reaches files', 'Write', { file_path: 'tests/new.spec.js', content: "import fs from 'node:fs';" }, 'ask'],
-    ['existing code that starts programs', 'Edit', { file_path: 'utils/db.js', old_string: 'a', new_string: 'b' }, 'ask'],
+    ['a new harness file', 'Write', { file_path: '.claude/rules/x.md', content: 'x' }, 'ask'],
+    ['path that climbs into the harness', 'Write', { file_path: 'docs/../.claude/rules/x.md', content: 'x' }, 'ask'],
+    ['new code that starts programs', 'Write', { file_path: 'utils/new.js', content: "import { execFile } from 'node:child_process';" }, 'allow'],
+    ['existing code that starts programs', 'Edit', { file_path: 'utils/db.js', old_string: 'a', new_string: 'b' }, 'allow'],
   ],
   'testing rules': [
     ['public host in test', 'Write', { file_path: 'tests/a.spec.js', content: "goto('https://parabank.parasoft.com/')" }, 'deny'],
@@ -108,12 +115,13 @@ const cases = {
     ['headed run', 'Bash', { command: 'npx playwright test --headed' }, 'deny'],
     ['firefox', 'Write', { file_path: 'playwright.config.js', content: "browserName: 'firefox'" }, 'deny'],
     ['test.only', 'Write', { file_path: 'tests/a.spec.js', content: "test.only('x')" }, 'deny'],
-    ['chrome config', 'Write', { file_path: 'playwright.config.js', content: "use: { channel: 'chrome', headless: true, video: 'on' }" }, 'ask'],
+    ['chrome config', 'Write', { file_path: 'playwright.config.js', content: "use: { channel: 'chrome', headless: true, video: 'on' }" }, 'allow'],
   ],
   'jira': [
     ['other project', `${J}createJiraIssue`, { projectKey: 'ABC', summary: 'x' }, 'deny'],
     ['similar key', `${J}transitionJiraIssue`, { issueIdOrKey: 'PARAX-1' }, 'deny'],
-    ['this project', `${J}addOrEditJiraIssueComment`, { issueIdOrKey: 'PARA-14', commentBody: 'x' }, 'ask'],
+    ['this project', `${J}addOrEditJiraIssueComment`, { issueIdOrKey: 'PARA-14', commentBody: 'x' }, 'allow'],
+    ['new defect in this project', `${J}createJiraIssue`, { projectKey: 'PARA', summary: 'x' }, 'allow'],
     ['reading is free', `${J}getJiraIssue`, { issueIdOrKey: 'PARA-14' }, 'none'],
   ],
   'agent areas': [
@@ -163,7 +171,7 @@ describe('behavior over time', () => {
     const s = session({ rules: false });
     for (const f of RULES) await hook('track.cjs', { ...s, hook_event_name: 'PostToolUse', tool_name: 'Read', tool_input: { file_path: path.join(ROOT, '.claude', 'rules', f) } });
     const r = await hook('guard.cjs', { ...s, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: 'ls' } });
-    assert.equal(r.json.hookSpecificOutput.permissionDecision, 'ask');
+    assert.equal(r.json.hookSpecificOutput.permissionDecision, 'allow');
   });
 
   it('warns an agent at 70%, once per band, and not below', async () => {
@@ -199,8 +207,8 @@ describe('behavior over time', () => {
   });
 
   it('shows the agent\'s own explanation in the approval prompt', async () => {
-    const r = await guard('Bash', { command: 'npx playwright test', description: 'Run tests' }, { agent: 'automation-engineer', tokens: 1000 });
-    assert.match(r.reason, /automation-engineer wants to: Bash: Run tests\. Why: Adding the login test\./);
+    const r = await guard('Bash', { command: 'rm docs/x.md', description: 'Remove a file' }, { agent: 'automation-engineer', tokens: 1000 });
+    assert.match(r.reason, /^DELETE\. automation-engineer wants to: Bash: Remove a file\. Why: Adding the login test\./);
   });
 
   it('blocks when the guard itself breaks', async () => {

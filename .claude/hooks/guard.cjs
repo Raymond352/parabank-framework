@@ -141,12 +141,27 @@ function main() {
   // 7. Routine work goes through without a prompt. The user chose this on 2026-12-19.
   if (isRoutine(tool, input, rel, i.cwd)) decide('allow', 'Routine work, approved in advance. See .claude/rules/approval.md.');
 
-  // 8. Everything else here is a critical action: the user decides, with the reason in front of them.
-  const isDelete = isShell && DELETE_WORD.test(input.command || '');
-  const what = isWrite ? `${tool} ${rel}` : isJira ? `${tool.replace(JIRA, 'Jira ')} ${input.issueIdOrKey || input.projectKey}` : `${tool}: ${input.description || 'run a command'}`;
-  const why = lib.lastExplanation(i);
-  decide('ask', `${isDelete ? 'DELETE. ' : ''}${who} wants to: ${what}. Why: ${why || input.description || 'no explanation given, you may want to refuse and ask'}`);
+  // 8. The user still decides on deletes, on discarding work, on changes to the harness itself and on
+  //    commands without the sandbox, with the reason in front of them. The user chose this on 2026-12-20.
+  const cmd = String(input.command || '');
+  const isDelete = isShell && (DELETE_WORD.test(cmd) || DISCARD_WORK.test(cmd));
+  const isHarness = (isWrite && rel.startsWith('.claude/')) || (isShell && HARNESS_PATH.test(cmd));
+  const noSandbox = isShell && Boolean(input.dangerouslyDisableSandbox);
+  if (isDelete || isHarness || noSandbox) {
+    const what = isWrite ? `${tool} ${rel}` : `${tool}: ${input.description || 'run a command'}`;
+    const why = lib.lastExplanation(i);
+    const label = isDelete ? 'DELETE. ' : isHarness ? 'HARNESS CHANGE. ' : 'NO SANDBOX. ';
+    decide('ask', `${label}${who} wants to: ${what}. Why: ${why || input.description || 'no explanation given, you may want to refuse and ask'}`);
+  }
+
+  // 9. Everything else that passed the checks above is approved in advance. The user chose this on 2026-12-20.
+  decide('allow', 'Approved in advance by the user on 2026-12-20. See .claude/rules/approval.md.');
 }
+
+// Git commands that throw away uncommitted work count as deletes.
+const DISCARD_WORK = /\bgit\s+(?:checkout\s+(?:\S+\s+)*--(?:\s|$)|restore\b|stash\s+(?:drop|clear)\b)/i;
+// A shell command that names the harness folder could change it outside the Edit and Write checks.
+const HARNESS_PATH = /(?:^|[\s"'=(\/\\])\.claude(?:[\\/]|["'\s;)]|$)/i;
 
 // Routine work: files in these folders, and the two test commands on their own, from the project root.
 const ROUTINE_AREAS = ['tests/', 'pages/', 'fixtures/', 'utils/', 'docs/'];
