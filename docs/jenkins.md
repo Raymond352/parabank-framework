@@ -54,7 +54,7 @@ If no email arrives, look at the end of the build's **Console Output** and in th
 | Yellow (unstable) | The tests ran and some failed |
 | Red (failed) | The tests could not run, for example because ParaBank or Docker was down |
 
-Yellow is expected until the open app defects PARA-29, PARA-30 and PARA-33 are fixed. The test result page shows which failures are new.
+Yellow is expected until the open app defects are fixed. 18 tests fail because of them: PARA-29 (4), PARA-30 (6), PARA-33 (7) and PARA-34 (1, TC-PARA-17-22, which fails whenever the browser's time zone is west of UTC). The test result page shows which failures are new.
 
 The Playwright report, with screenshots and videos, is under **Build Artifacts**. Download it as a zip, unpack it and open `index.html`: Jenkins blocks its scripts when it is opened directly.
 

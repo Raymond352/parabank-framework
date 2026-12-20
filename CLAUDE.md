@@ -27,6 +27,6 @@ After each step, tell the user the result in a few lines and ask before starting
 - Read-only agents return their report as text. If the user wants it kept, save it in `docs/reports/`.
 
 ## Where things stand
-Phase 1 (harness) and Phase 2 (Playwright framework and smoke test) are built. Phase 3, the first epic `PARA-4`, is automated and audited (see `docs/reports/PARA-4-report.html`). GitHub and Jenkins are set up: a nightly headed run with an email report (see `docs/jenkins.md`). 17 tests fail because of the open app defects PARA-29, PARA-30 and PARA-33, so a yellow build is expected. Next are the other epics. Each phase needs the user's approval to start.
+Phase 1 (harness) and Phase 2 (Playwright framework and smoke test) are built. Phase 3, the first epic `PARA-4`, is automated and audited (see `docs/reports/PARA-4-report.html`). GitHub and Jenkins are set up: a nightly headed run with an email report (see `docs/jenkins.md`). The second epic, `PARA-5`, is automated and audited (RTM: `docs/rtm/PARA-5.md`). 18 tests fail because of the open app defects PARA-29, PARA-30, PARA-33 and PARA-34, so a yellow build is expected. PARA-34 fails TC-PARA-17-22 whenever the browser is west of UTC, as on this computer. Next are the other epics. Each phase needs the user's approval to start.
 
 Commands: `npm test`, `npm run test:red -- <file>`, `npm run report`, `npm run test:guardrails`. Tests import `test` and `expect` from `fixtures/test.js`, not from Playwright directly, or their videos can come out blank.
