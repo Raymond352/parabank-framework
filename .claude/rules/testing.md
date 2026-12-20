@@ -1,7 +1,7 @@
 # Testing
 
 - The app is `http://localhost:8080/parabank/index.htm`. Never use any public ParaBank site.
-- Playwright with JavaScript. Google Chrome only (`channel: 'chrome'`), always headless.
+- Playwright with JavaScript. Google Chrome only (`channel: 'chrome'`), always headless. Only exception, chosen by the user on 2026-12-19: the `Jenkinsfile` runs Chrome headed.
 - Screenshot and video on for every test.
 - No hard waits: no `waitForTimeout`, `setTimeout` sleeps or `slowMo`. Use auto-waiting locators and `await expect(locator)...` assertions.
 - TDD, not BDD: write the test from the acceptance criterion, run it with `npm run test:red -- <file>` and see it fail for the right reason, then write the page object or helper that makes it pass. No Gherkin.
