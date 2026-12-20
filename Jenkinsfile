@@ -56,6 +56,30 @@ pipeline {
   post {
     always {
       archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
+      // The address and the mail account are set in Jenkins, never in this public file. See docs/jenkins.md
+      // Only index.html is attached: mail services block the full report because it contains scripts in separate files.
+      emailext(
+        to: '$DEFAULT_RECIPIENTS',
+        subject: 'ParaBank tests: ${BUILD_STATUS} (build ${BUILD_NUMBER})',
+        mimeType: 'text/html',
+        attachmentsPattern: 'playwright-report/index.html',
+        body: '''
+          <div style="font-family: Segoe UI, Arial, sans-serif; font-size: 15px; color: #1c2430;">
+            <h2 style="margin: 0 0 12px;">ParaBank tests: ${BUILD_STATUS}</h2>
+            <table cellpadding="8" style="border-collapse: collapse; border: 1px solid #d9dee6;">
+              <tr><td>Tests run</td><td><b>${TEST_COUNTS,var="total"}</b></td></tr>
+              <tr><td>Passed</td><td style="color: #1b6e3c;"><b>${TEST_COUNTS,var="pass"}</b></td></tr>
+              <tr><td>Failed</td><td style="color: #a32020;"><b>${TEST_COUNTS,var="fail"}</b></td></tr>
+              <tr><td>Duration</td><td>${BUILD_DURATION}</td></tr>
+            </table>
+            <h3 style="margin: 20px 0 8px;">Failed tests</h3>
+            <pre style="font-family: Consolas, monospace; font-size: 13px; white-space: pre-wrap;">${FAILED_TESTS,showStack=false,showMessage=false}</pre>
+            <p>"Unstable" means that the tests ran and some failed. "Failure" means that they could not run.</p>
+            <p>The attached report lists every test and its error. Screenshots and videos are in Jenkins, on the test computer only:
+              <a href="${BUILD_URL}">build ${BUILD_NUMBER}</a>.</p>
+          </div>
+        '''
+      )
     }
   }
 }

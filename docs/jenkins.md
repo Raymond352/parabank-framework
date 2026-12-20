@@ -31,6 +31,21 @@ Do not install Jenkins as a Windows service: a service has no desktop, so you wo
 4. Branch: `*/main`. Script path: `Jenkinsfile`. Save.
 5. Click **Build Now**. Jenkins learns the nightly schedule from this first run.
 
+## Set up the email report once
+
+Jenkins emails an HTML summary after every run, with the Playwright report attached. The address and the mail account are stored in Jenkins only. Never write them in this repository: it is public.
+
+With Gmail:
+
+1. The Google account needs 2-Step Verification. Then create an app password at <https://myaccount.google.com/apppasswords>. Jenkins cannot use the normal password.
+2. In Jenkins, open **Manage Jenkins**, then **System**, and find **Extended E-mail Notification**.
+3. SMTP server: `smtp.gmail.com`. SMTP port: `465`.
+4. Open **Advanced**, add a credential of the kind **Username with password** (the Gmail address and the app password), select it, and tick **Use SSL**.
+5. **Default Content Type**: HTML. **Default Recipients**: the address that should get the report.
+6. Under **Jenkins Location**, set **System Admin e-mail address** to the same Gmail address. Save.
+
+If no email arrives, look at the end of the build's **Console Output** and in the spam folder. A mail problem does not change the test result.
+
 ## Reading the result
 
 | Colour | Meaning |
