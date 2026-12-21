@@ -5,6 +5,15 @@ import { toCents } from './amount.js';
 // ACCOUNT.ID is an INTEGER and ACCOUNT.BALANCE a DECIMAL (P4, read from INFORMATION_SCHEMA.COLUMNS on 2026-12-19).
 // SqlTool prints a table: a header line, a line of dashes, then one line per row, for example "76836  390.0000".
 
+// How many ACCOUNT rows have this ID, in the whole table (the number is checked as digits, so it cannot hold SQL).
+export async function countAccountsById(number) {
+  if (!/^\d+$/.test(String(number))) throw new Error('Database helper: an account number is made of digits only.');
+  const output = await runSqlTool(`SELECT COUNT(*) AS N FROM ACCOUNT WHERE ID = ${number}`);
+  const lines = output.split('\n').map((line) => line.trim()).filter((line) => /^\d+$/.test(line));
+  if (lines.length !== 1) throw new Error('Database helper: could not read the account count from the query output.');
+  return Number(lines[0]);
+}
+
 // Every account of the customer with this username as { number, balanceCents }.
 // A line that cannot be read as a row throws an error. It is never skipped.
 export async function findAccountBalancesByUsername(username) {

@@ -6,6 +6,7 @@ import { Menu } from '../pages/menu.js';
 import { LookupPage } from '../pages/lookup.page.js';
 import { OverviewPage } from '../pages/overview.page.js';
 import { ProtectedPage } from '../pages/protected.page.js';
+import { OpenAccountPage } from '../pages/open-account.page.js';
 import { ActivityPage } from '../pages/activity.page.js';
 import { TransactionPage } from '../pages/transaction.page.js';
 import { registerCustomerViaUi } from '../utils/setup.js';
@@ -41,6 +42,9 @@ export const test = base.extend({
   },
   overviewPage: async ({ page }, use) => {
     await use(new OverviewPage(page));
+  },
+  openAccountPage: async ({ page }, use) => {
+    await use(new OpenAccountPage(page));
   },
   activityPage: async ({ page }, use) => {
     await use(new ActivityPage(page));

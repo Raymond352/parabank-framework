@@ -167,6 +167,20 @@ export async function buildDs4(browser, baseURL, customer) {
   });
 }
 
+/**
+ * PARA-18 DS-B: Account A, a second account B opened from A, then 150.25 moved from A to B so that both can fund
+ * one opening. 150.25 is data, never an expected result (D1). The opening under test is not made here (D7).
+ * Returns { A: { number }, B: { number } }.
+ */
+export async function buildDsB(browser, baseURL, customer) {
+  return runSetup(browser, baseURL, customer, async (setup) => {
+    const A = { number: setup.accountA };
+    const B = { number: await setup.openAccount('CHECKING', A.number) };
+    await setup.transfer('150.25', A.number, B.number);
+    return { A, B };
+  });
+}
+
 // DS5: Customer R registers only. Account A has no transaction (P3).
 export async function buildDs5(browser, baseURL, customer) {
   return runSetup(browser, baseURL, customer, async (setup) => ({ A: { number: setup.accountA } }));
