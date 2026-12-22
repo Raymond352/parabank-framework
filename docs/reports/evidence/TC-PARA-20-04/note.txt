@@ -1,0 +1,9 @@
+TC-PARA-20-04 (UI). The amount "-0.01" is refused.
+Steps: log in as a new customer with accounts A, B, C; open Transfer Funds; transfer -0.01 from A to B; submit.
+Files:
+- after-submit.png: the transfer result page right after the submit. It shows the heading "Transfer Complete!" and the confirmation sentence: "-$0.01 has been transferred from account #A to account #B. See Account Activity for more details.".
+- screenshot.png: Accounts Overview at the end of the test (opened by the test to read the balances), not the transfer page.
+Balances in cents before -> after: A 31550 -> 31551, B 10000 -> 9999, C 10000 -> 10000. Check c failed too: money moved from B to A.
+Failed checks: (a) "Transfer Complete!" is not visible -> actual: visible; (b) an error is visible -> actual: hidden (no error section shown). 
+Criterion: PARA-20 AC1 "refused with an error and no balance changes".
+Possible app defect: the app accepts a negative amount and moves the money the other way.

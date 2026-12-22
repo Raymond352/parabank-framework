@@ -1,0 +1,9 @@
+TC-PARA-20-13 (API). POST transfer with amount 0.00 (B to C).
+Request: POST services/bank/transfer?fromAccountId=<source>&toAccountId=<destination>&amount=0.00 (no session sent; account numbers left out, see A, B, C below).
+HTTP status: 200 (expected 4xx or 5xx).
+Response body: "Successfully transferred $0.00 from account #B to account #C"
+Balances in cents before -> after: A 31550 -> 31550, B 10000 -> 10000, C 10000 -> 10000 (unchanged).
+Failed checks: check 1 (the status is 4xx or 5xx) -> actual status 200. Check 2 (balances unchanged) held.
+Criterion: PARA-20 AC4.
+Possible app defect: the API reports a successful transfer of zero.
+Files: screenshot.png is Accounts Overview after the call, read to get the balances. There is no transfer page in an API test.

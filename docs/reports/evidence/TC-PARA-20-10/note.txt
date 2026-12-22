@@ -1,0 +1,9 @@
+TC-PARA-20-10 (UI). A transfer from B (not the first account) to itself is refused.
+Steps: log in as a new customer with accounts A, B, C; open Transfer Funds; transfer 4.75 from B to B; submit.
+Files:
+- after-submit.png: the transfer result page right after the submit. It shows the heading "Transfer Complete!" and the confirmation sentence: "$4.75 has been transferred from account #B to account #B. See Account Activity for more details.".
+- screenshot.png: Accounts Overview at the end of the test (opened by the test to read the balances), not the transfer page.
+Balances in cents before -> after: A 31550 -> 31550, B 10000 -> 10000, C 10000 -> 10000 (unchanged, check c held: same account, net effect zero).
+Failed checks: (a) "Transfer Complete!" is not visible -> actual: visible; (b) an error is visible -> actual: hidden (no error section shown). 
+Criterion: PARA-20 AC3, user decisions D7, D8. The same account can be picked in both lists (P3).
+Possible app defect: the app accepts a transfer to the same account.

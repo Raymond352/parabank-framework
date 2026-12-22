@@ -181,6 +181,20 @@ export async function buildDsB(browser, baseURL, customer) {
   });
 }
 
+/**
+ * PARA-19 DS-T3: Account A, then two checking accounts B and C opened from A. No transfer is made here (D15, R9),
+ * so a defect in Transfer Funds is a failure of the test and never a SETUP ERROR.
+ * Returns { A: { number }, B: { number }, C: { number } }.
+ */
+export async function buildDsT3(browser, baseURL, customer) {
+  return runSetup(browser, baseURL, customer, async (setup) => {
+    const A = { number: setup.accountA };
+    const B = { number: await setup.openAccount('CHECKING', A.number) };
+    const C = { number: await setup.openAccount('CHECKING', A.number) };
+    return { A, B, C };
+  });
+}
+
 // DS5: Customer R registers only. Account A has no transaction (P3).
 export async function buildDs5(browser, baseURL, customer) {
   return runSetup(browser, baseURL, customer, async (setup) => ({ A: { number: setup.accountA } }));

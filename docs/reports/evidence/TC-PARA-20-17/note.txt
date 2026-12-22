@@ -1,0 +1,9 @@
+TC-PARA-20-17 (API). POST transfer with amount 100.01 (balance of B, 10000 cents, plus 0.01) (B to C).
+Request: POST services/bank/transfer?fromAccountId=<source>&toAccountId=<destination>&amount=100.01 (no session sent; account numbers left out, see A, B, C below).
+HTTP status: 200 (expected 4xx or 5xx).
+Response body: "Successfully transferred $100.01 from account #B to account #C"
+Balances in cents before -> after: A 31550 -> 31550, B 10000 -> -1, C 10000 -> 20001.
+Failed checks: check 1 (the status is 4xx or 5xx) -> actual status 200. Check 2 failed too: B is overdrawn by one cent.
+Criterion: PARA-20 AC4 and AC2, D6, D13.
+Possible app defect: the API allows the transfer and overdraws the source account.
+Files: screenshot.png is Accounts Overview after the call, read to get the balances. There is no transfer page in an API test.

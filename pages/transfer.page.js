@@ -9,8 +9,17 @@ export class TransferPage {
     this.transferButton = this.form.getByRole('button', { name: 'Transfer' });
     this.result = page.locator('#rightPanel #showResult');
     this.error = page.locator('#rightPanel #showError');
-    // Whichever of the two sections is shown (both exist in the page, the other one is hidden).
-    this.outcome = this.result.or(this.error).filter({ visible: true });
+    // P1, read from the page on 2026-12-20: the confirmation is a heading, then "<amount> has been transferred from
+    // account #<from> to account #<to>." with each value in its own element.
+    this.resultTitle = this.result.getByRole('heading');
+    this.amountResult = this.result.locator('#amountResult');
+    this.fromResult = this.result.locator('#fromAccountIdResult');
+    this.toResult = this.result.locator('#toAccountIdResult');
+    // The two messages above the fields (found in P2, hidden until shown; both have the id "amount.errors", so the
+    // class is used). Their wording is not asserted (N2).
+    this.fieldError = page.locator('#rightPanel #showForm > p.error');
+    // Whichever of the result, the error section or a field message is shown (the others are hidden).
+    this.outcome = this.result.or(this.error).or(this.fieldError).filter({ visible: true });
   }
 
   async open() {

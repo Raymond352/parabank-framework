@@ -17,3 +17,9 @@ blob-report/
 
 # Playwright traces kept as evidence: they can contain local file paths
 docs/reports/evidence/**/*.zip
+
+# Local files kept untracked on purpose: a saved app page, a run log with
+# local paths, and a video (no video is committed as evidence)
+docs/reports/_act.html
+test-results-full.txt
+docs/reports/evidence/**/*.webm

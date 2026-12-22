@@ -9,6 +9,7 @@ import { ProtectedPage } from '../pages/protected.page.js';
 import { OpenAccountPage } from '../pages/open-account.page.js';
 import { ActivityPage } from '../pages/activity.page.js';
 import { TransactionPage } from '../pages/transaction.page.js';
+import { TransferPage } from '../pages/transfer.page.js';
 import { registerCustomerViaUi } from '../utils/setup.js';
 
 // Resolves as soon as the browser has drawn the page. Not a timed wait.
@@ -51,6 +52,9 @@ export const test = base.extend({
   },
   transactionPage: async ({ page }, use) => {
     await use(new TransactionPage(page));
+  },
+  transferPage: async ({ page }, use) => {
+    await use(new TransferPage(page));
   },
   // The page objects a PARA-17 test needs, in one object (passed to utils/session.js).
   pages: async ({ page, homePage, menu, overviewPage, activityPage, transactionPage }, use) => {

@@ -1,0 +1,9 @@
+TC-PARA-20-07 (UI). An amount one cent over the balance of A is refused.
+Steps: log in as a new customer with accounts A, B, C; open Transfer Funds; transfer 315.51 (balance of A, 31550 cents, plus 0.01) from A to B; submit.
+Files:
+- after-submit.png: the transfer result page right after the submit. It shows the heading "Transfer Complete!" and the confirmation sentence: "$315.51 has been transferred from account #A to account #B. See Account Activity for more details.".
+- screenshot.png: Accounts Overview at the end of the test (opened by the test to read the balances), not the transfer page.
+Balances in cents before -> after: A 31550 -> -1, B 10000 -> 41551, C 10000 -> 10000. Check c failed too: A is overdrawn by one cent.
+Failed checks: (a) "Transfer Complete!" is not visible -> actual: visible; (b) an error is visible -> actual: hidden (no error section shown). 
+Criterion: PARA-20 AC2 "refused (verify actual behavior; log a bug if it is allowed)", user decisions D6, D8.
+Possible app defect: the app allows the transfer and overdraws the source account.
